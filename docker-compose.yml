@@ -1,0 +1,19 @@
+services:
+  llavero:
+    build: .
+    container_name: llavero
+    ports:
+      - "3000:3000"
+    environment:
+      LLAVERO_MASTER_KEY: "${LLAVERO_MASTER_KEY:?Se requiere LLAVERO_MASTER_KEY - generar con openssl rand -hex 32}"
+      LLAVERO_ADMIN_KEY: ${LLAVERO_ADMIN_KEY:-}
+      LLAVERO_PORT: "3000"
+      LLAVERO_HOST: 0.0.0.0
+      DATABASE_URL: /data/llavero.sqlite
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - llavero-data:/data
+    restart: unless-stopped
+
+volumes:
+  llavero-data:

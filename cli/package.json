@@ -1,0 +1,13 @@
+{
+  "name": "llavero-cli",
+  "version": "0.1.0",
+  "description": "CLI de Llavero (usa llavero-sdk internamente)",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "llavero": "./cli.mjs"
+  },
+  "dependencies": {
+    "commander": "^14.0.1"
+  }
+}

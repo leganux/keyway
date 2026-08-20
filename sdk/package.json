@@ -1,0 +1,11 @@
+{
+  "name": "llavero-sdk",
+  "version": "0.1.0",
+  "description": "SDK de cliente para operar un gateway Llavero (Admin API + gateway)",
+  "type": "module",
+  "private": true,
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  }
+}

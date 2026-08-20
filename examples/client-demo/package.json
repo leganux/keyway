@@ -1,0 +1,16 @@
+{
+  "name": "llavero-client-demo",
+  "version": "0.1.0",
+  "description": "Ejemplos de consumo de Llavero (OpenAI, MercadoPago, Firebase/Google OAuth, Stripe, AWS S3, API-Key)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "provision": "node src/provision.mjs",
+    "demo:openai": "node src/openai.mjs",
+    "demo:mercadopago": "node src/mercadopago.mjs",
+    "demo:google": "node src/google-oauth.mjs",
+    "demo:stripe": "node src/stripe.mjs",
+    "demo:aws-s3": "node src/aws-s3.mjs",
+    "demo:api-key": "node src/api-key.mjs"
+  }
+}
