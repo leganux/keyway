@@ -1,8 +1,16 @@
+<p align="center">
+  <img src="../images/logo.png" alt="Llavero Logo" height="80"/>
+  &nbsp;&nbsp;
+  <img src="../images/storitime.png" alt="by Storitime" height="40"/>
+</p>
+
 # llavero-cli
 
 Llavero CLI. Uses `llavero-sdk` internally.
 
 **English** | [Español](README.es.md)
+
+> 📚 **Documentation**: [Main README](../README.md) · [SDK](../sdk/README.md) · [Tutorial](../docs/TUTORIAL.md) · [Examples](../examples/client-demo/README.md)
 
 ## Install
 

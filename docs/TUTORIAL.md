@@ -1,6 +1,14 @@
+<p align="center">
+  <img src="../images/logo.png" alt="Llavero Logo" height="80"/>
+  &nbsp;&nbsp;
+  <img src="../images/storitime.png" alt="by Storitime" height="40"/>
+</p>
+
 # Llavero Tutorial — step by step (for dummies)
 
 **English** | [Español](TUTORIAL.es.md)
+
+> 📚 **More docs**: [Main README](../README.md) · [SDK](../sdk/README.md) · [CLI](../cli/README.md) · [Examples](../examples/client-demo/README.md)
 
 This guide takes you from **zero to your first request** through Llavero, no prior knowledge needed.
 Example used: **OpenAI**, but the same applies to Stripe, MercadoPago, AWS S3, etc.

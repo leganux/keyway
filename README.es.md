@@ -1,3 +1,16 @@
+<p align="center">
+  <img src="images/portada-es.png" alt="Llavero" width="100%"/>
+</p>
+
+<p align="center">
+
+  &nbsp;&nbsp;
+  <img src="images/storitime.png" alt="by Storitime" />
+</p>
+
+
+  <img src="images/logo.png" alt="Llavero Logo" height="80"/>
+  
 # Llavero
 
 **Credential-Aware Reverse Proxy / Secret Injection Gateway** en Node.js + TypeScript.

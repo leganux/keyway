@@ -1,9 +1,17 @@
+<p align="center">
+  <img src="../images/logo.png" alt="Llavero Logo" height="80"/>
+  &nbsp;&nbsp;
+  <img src="../images/storitime.png" alt="by Storitime" height="40"/>
+</p>
+
 # llavero-sdk
 
 Client SDK to operate a Llavero gateway (Admin API + gateway execution).
 Zero dependencies (native `fetch`, Node 22+).
 
 **English** | [Español](README.es.md)
+
+> 📚 **Documentation**: [Main README](../README.md) · [CLI](../cli/README.md) · [Tutorial](../docs/TUTORIAL.md) · [Examples](../examples/client-demo/README.md)
 
 ## Usage
 
