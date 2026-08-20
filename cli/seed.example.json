@@ -1,0 +1,159 @@
+{
+  "_comment": "Archivo de seed de ejemplo para llavero-cli. Copia este archivo como seed.json y reemplaza los valores REEMPLAZA-CON-TU-SECRET con tus secrets reales.",
+
+  "services": [
+    {
+      "name": "OpenAI",
+      "slug": "openai",
+      "baseUrl": "https://api.openai.com",
+      "authDriver": "bearer",
+      "credentials": [
+        {
+          "name": "primary",
+          "secret": { "token": "sk-REEMPLAZA-CON-TU-SECRET" }
+        }
+      ],
+      "environments": [
+        { "name": "dev",        "credential": "primary" },
+        { "name": "staging",    "credential": "primary" },
+        { "name": "production", "credential": "primary" }
+      ]
+    },
+    {
+      "name": "Stripe",
+      "slug": "stripe",
+      "baseUrl": "https://api.stripe.com",
+      "authDriver": "bearer",
+      "credentials": [
+        {
+          "name": "primary",
+          "secret": { "token": "sk_live_REEMPLAZA-CON-TU-SECRET" }
+        }
+      ],
+      "environments": [
+        { "name": "dev",        "credential": "primary" },
+        { "name": "production", "credential": "primary" }
+      ]
+    },
+    {
+      "name": "MercadoPago",
+      "slug": "mercadopago",
+      "baseUrl": "https://api.mercadopago.com",
+      "authDriver": "bearer",
+      "credentials": [
+        {
+          "name": "primary",
+          "secret": { "token": "APP_USR-REEMPLAZA-CON-TU-SECRET" }
+        }
+      ],
+      "environments": [
+        { "name": "dev",        "credential": "primary" },
+        { "name": "production", "credential": "primary" }
+      ]
+    },
+    {
+      "name": "Google APIs",
+      "slug": "google",
+      "baseUrl": "https://www.googleapis.com",
+      "authDriver": "oauth2",
+      "credentials": [
+        {
+          "name": "primary",
+          "secret": {
+            "clientId":     "REEMPLAZA-CON-TU-SECRET",
+            "clientSecret": "REEMPLAZA-CON-TU-SECRET",
+            "refreshToken": "REEMPLAZA-CON-TU-SECRET",
+            "tokenEndpoint": "https://oauth2.googleapis.com/token"
+          }
+        }
+      ],
+      "environments": [
+        { "name": "dev",        "credential": "primary" },
+        { "name": "production", "credential": "primary" }
+      ]
+    },
+    {
+      "name": "Amazon S3",
+      "slug": "aws-s3",
+      "baseUrl": "https://s3.amazonaws.com",
+      "authDriver": "aws-sigv4",
+      "credentials": [
+        {
+          "name": "primary",
+          "secret": {
+            "accessKeyId":     "REEMPLAZA-CON-TU-SECRET",
+            "secretAccessKey": "REEMPLAZA-CON-TU-SECRET",
+            "region":  "us-east-1",
+            "service": "s3"
+          }
+        }
+      ],
+      "environments": [
+        { "name": "dev",        "credential": "primary" },
+        { "name": "production", "credential": "primary" }
+      ]
+    }
+  ],
+
+  "clients": [
+    {
+      "name": "mi-backend",
+      "description": "Backend principal de la aplicación",
+      "tokens": [
+        { "env": "dev" },
+        { "env": "production" }
+      ]
+    },
+    {
+      "name": "ci-pipeline",
+      "description": "Pipeline de CI/CD",
+      "tokens": [
+        { "env": "staging" }
+      ]
+    }
+  ],
+
+  "policies": [
+    {
+      "client": "mi-backend",
+      "service": "openai",
+      "environments": ["dev", "production"],
+      "methods":      ["POST"],
+      "paths":        ["/v1/*"]
+    },
+    {
+      "client": "mi-backend",
+      "service": "stripe",
+      "environments": ["dev", "production"],
+      "methods":      ["GET", "POST"],
+      "paths":        ["/v1/*"]
+    },
+    {
+      "client": "mi-backend",
+      "service": "mercadopago",
+      "environments": ["dev", "production"],
+      "methods":      ["GET", "POST"],
+      "paths":        ["/*"]
+    },
+    {
+      "client": "ci-pipeline",
+      "service": "openai",
+      "environments": ["staging"],
+      "methods":      ["GET", "POST"],
+      "paths":        ["/v1/*"]
+    }
+  ],
+
+  "aliases": [
+    {
+      "name": "openai-current",
+      "serviceSlug":     "openai",
+      "environmentName": "production"
+    },
+    {
+      "name": "stripe-current",
+      "serviceSlug":     "stripe",
+      "environmentName": "production"
+    }
+  ]
+}
